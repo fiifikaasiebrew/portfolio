@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NME Technologies Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<style>
+/* Layout: one calm column of copy, then full-width screenshot galleries, the way the NME site itself reads. */
+:root{
+  --bg:#ffffff; --surface:#f4f4f4; --ink:#171a20; --text:#393c41; --muted:#5c5e62; --line:#e2e3e3; --focus:#3e6ae1;
+  --display:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --body:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"Geist Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#111214;--surface:#1b1d21;--ink:#f2f3f4;--text:#c9cbcf;--muted:#9a9da3;--line:#2b2e33;--focus:#7d9cf0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111214;--surface:#1b1d21;--ink:#f2f3f4;--text:#c9cbcf;--muted:#9a9da3;--line:#2b2e33;--focus:#7d9cf0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{color:var(--ink);font-family:var(--display);font-weight:500;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:var(--ink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px;font-size:14px}
+header.top strong{color:var(--ink);font-weight:600}
+header.top nav{display:flex;gap:20px;flex-wrap:wrap}
+header.top nav a{text-decoration:none;color:var(--muted)}
+header.top nav a:hover{color:var(--ink)}
+.hero{padding-block:48px 40px;display:grid;gap:18px}
+.kicker{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(36px,5.4vw,64px);line-height:1.05;max-width:16ch}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--text);max-width:62ch;margin:0}
+.cover{margin:8px 0 0;border-radius:6px;overflow:hidden;background:var(--surface)}
+.cover img{display:block;width:100%;height:auto}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-block:40px}
+.facts div{padding:18px 16px 18px 0;min-width:0}
+.facts dt{font:500 11.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.facts dd{margin:0;color:var(--ink);font-size:15px}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;padding-block:24px 56px;border-bottom:1px solid var(--line)}
+.story h2{font-size:24px}
+.story .body{display:grid;gap:22px;min-width:0}
+.story h3{font-size:17px;margin-bottom:4px}
+.story p{margin:0}
+.story ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+.group{padding-block:64px 8px}
+.group-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;margin-bottom:28px;align-items:baseline}
+.group-head h2{font-size:28px}
+.group-head p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
+.grid-phone{grid-template-columns:repeat(4,minmax(0,1fr))}
+.shot{margin:0;min-width:0}
+.zoom{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface);cursor:zoom-in}
+.zoom img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover) and (pointer:fine){.zoom:hover img{transform:scale(1.015)}}
+.phone .zoom{border-radius:22px}
+figcaption{margin-top:10px;font-size:14px;color:var(--ink);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.hint{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tech{padding-block:64px;border-top:1px solid var(--line);margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
+.tech h2{font-size:28px}
+.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:0}
+.stack div{padding-block:14px;border-bottom:1px solid var(--line);min-width:0}
+.stack dt{font:500 11.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stack dd{margin:0;color:var(--ink)}
+footer.end{padding-block:32px 48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.box{position:fixed;inset:0;z-index:50;background:rgba(10,11,13,.86);display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.box[hidden]{display:none!important}
+.box-bar{display:flex;justify-content:flex-end;padding-bottom:10px}
+.box-bar button{font:500 14px var(--body);padding:8px 16px;border-radius:4px;border:0;background:#f4f4f4;color:#171a20;cursor:pointer}
+.box-scroll{flex:1;overflow:auto;overscroll-behavior:contain;display:flex;justify-content:center;align-items:flex-start}
+.box-scroll img{width:min(1440px,100%);height:auto;border-radius:4px}
+@media (max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.story,.group-head,.tech{grid-template-columns:minmax(0,1fr);gap:16px}.grid-phone{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.grid-phone{grid-template-columns:repeat(2,minmax(0,1fr))}.stack{grid-template-columns:minmax(0,1fr)}header.top nav{display:none}}
+@media (prefers-reduced-motion:reduce){.zoom img{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="top"><strong>FKBrew</strong><nav><a href="#landing">Slideshow</a><a href="#home">Home</a><a href="#services">Services</a><a href="#shop">Shop</a><a href="#content">Guides</a><a href="#mobile">Phone</a></nav></header>
+<section class="hero">
+  <span class="kicker">Case study · 2026</span>
+  <h1>NME Technologies</h1>
+  <p class="lede">A website and online shop for an IT shop in Sunyani, Ghana that sells and installs Starlink, CCTV and Community WiFi. Customers can browse 27 real products and pay by card or Mobile Money.</p>
+  <figure class="cover"><img src="screenshots/00-cover.jpg" alt="The NME Technologies website on a laptop and a phone" width="2400" height="1500"></figure>
+</section>
+<dl class="facts">
+  <div><dt>Client</dt><dd>NME Technologies</dd></div>
+  <div><dt>Location</dt><dd>Area 1, Victoria Park, Sunyani</dd></div>
+  <div><dt>Role</dt><dd>Design, copy, front and back end</dd></div>
+  <div><dt>Payments</dt><dd>Card, MTN MoMo, Telecel Cash, AirtelTigo Money</dd></div>
+  <div><dt>Pages</dt><dd>22 pages, 27 products, 6 guides</dd></div>
+</dl>
+<section class="story">
+  <h2>The brief and the approach</h2>
+  <div class="body">
+    <div><h3>The brief</h3><p>NME sold through Facebook posts and Jiji listings, with no website of its own. The owner wanted a site that looks like a premium tech brand, with Starlink as the lead service, the full product range online with prices and payment, and the services explained clearly with a way to book.</p></div>
+    <div><h3>Design</h3><p>Minimal and monochrome, in the spirit of product sites like Starlink and Tesla. Full-screen panels with one message each, rectangular buttons, plenty of white space, and no stock icons or decorative cards.</p></div>
+    <div><h3>Landing slideshow</h3><p>The four services rotate every six seconds, within the 5 to 7 seconds Baymard Institute recommends for simple slides. It pauses while someone reads, stops when they choose a slide, has a visible pause button (WCAG 2.2.2) and respects reduced-motion settings.</p></div>
+    <div><h3>Shop and payments</h3><p>Products come from NME's own Jiji catalogue, grouped into Starlink, Starlink Parts, routers, pocket WiFi, modems, boosters, outdoor WiFi, CCTV and IT equipment. Stripe does not sign up businesses in Ghana, so checkout runs through Paystack, which Stripe owns. A Cloudflare Worker keeps prices on the server and checks each payment against them.</p></div>
+    <div><h3>Content and care</h3><ul><li>Six setup guides for Starlink, routers, pocket WiFi, repeaters, boosters and CCTV</li><li>Official Starlink specifications on the product pages</li><li>Privacy policy written with Ghana's Data Protection Act in mind, terms, cookie consent, sitemap and local search data</li><li>A one-click photo tool for the client: background removal, watermark, Real-ESRGAN upscaling and exact sizes</li></ul></div>
+  </div>
+</section>
+<section class="group" id="landing"><div class="group-head"><h2>Landing slideshow</h2><p>Four services rotate every six seconds. The slideshow pauses while someone reads, stops when they pick a slide, and has a visible pause button.</p></div><div class="grid"><figure class="shot"><button type="button" class="zoom" data-src="screenshots/home-01-hero.jpg" aria-label="Open larger: Starlink, the lead service"><img src="screenshots/home-01-hero.jpg" alt="Starlink, the lead service" width="2000" height="1250" loading="lazy"></button><figcaption>Starlink, the lead service</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="screenshots/home-01b-hero-community-wifi.jpg" aria-label="Open larger: Community WiFi"><img src="screenshots/home-01b-hero-community-wifi.jpg" alt="Community WiFi" width="2000" height="1250" loading="lazy"></button><figcaption>Community WiFi</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="screenshots/home-01c-hero-cctv.jpg" aria-label="Open larger: CCTV installation"><img src="screenshots/home-01c-hero-cctv.jpg" alt="CCTV installation" width="2000" height="1250" loading="lazy"></button><figcaption>CCTV installation</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="screenshots/home-01d-hero-it-supply.jpg" aria-label="Open larger: IT supply for businesses"><img src="screenshots/home-01d-hero-it-supply.jpg" alt="IT supply for businesses" width="2000" height="1250" loading="lazy"></button><figcaption>IT supply for businesses</figcaption></figure></div></section>
+<section class="group" id="home"><div class="group-head"><h2>Home page sections</h2><p>Everything below the slideshow, in order.</p></div><div class="grid"><figure class="shot"><button type="button" class="zoom" data-src="screenshots/home-02-services.jpg" aria-label="Open larger: Services"><img src="screenshots/home-02-services.jpg" alt="Services" width="2000" height="1843" loading="lazy"></button><figcaption>Services</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="screenshots/home-03-shop.jpg" aria-label="Open larger: Shop with category tabs"><img src="screenshots/home-03-shop.jpg" alt="Shop with category tabs" width="2000" height="1612" loading="lazy"></button><figcaption>Shop with category tabs</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="screenshots/home-04-starlink-parts.jpg" aria-label="Open larger: Starlink replacement parts"><img src="screenshots/home-04-starlink-parts.jpg" alt="Starlink replacement parts" width="2000" height="1794" loading="lazy"></button><figcaption>Starlink replacement parts</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="screenshots/home-05-faq.jpg" aria-label="Open larger: Questions"><img src="screenshots/home-05-faq.jpg" alt="Questions" width="2000" height="1103" loading="lazy"></button><figcaption>Questions</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="screenshots/home-06-visit-the-shop.jpg" aria-label="Open larger: Visit the shop"><img src="screenshots/home-06-visit-the-shop.jpg" alt="Visit the shop" width="2000" height="518" loading="lazy"></button><figcaption>Visit the shop</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="screenshots/home-07-footer.jpg" aria-label="Open larger: Footer"><img src="screenshots/home-07-footer.jpg" alt="Footer" width="2000" height="665" loading="lazy"></button><figcaption>Footer</figcaption></figure></div></section>
+<section class="group" id="services"><div class="group-head"><h2>Service pages</h2><p>One page per service, each with a booking or quote form.</p></div><div class="grid"><figure class="shot"><button type="button" class="zoom" data-src="screenshots/page-01-starlink-full.jpg" aria-label="Open larger: Starlink"><img src="screenshots/page-01-starlink.jpg" alt="Starlink" width="2000" height="1250" loading="lazy"></button><figcaption>Starlink <span class="hint">Full page</span></figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="screenshots/page-02-cctv-full.jpg" aria-label="Open larger: CCTV installation"><img src="screenshots/page-02-cctv.jpg" alt="CCTV installation" width="2000" height="1250" loading="lazy"></button><figcaption>CCTV installation <span class="hint">Full page</span></figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="screenshots/page-03-community-wifi-full.jpg" aria-label="Open larger: Community WiFi"><img src="screenshots/page-03-community-wifi.jpg" alt="Community WiFi" width="2000" height="1250" loading="lazy"></button><figcaption>Community WiFi <span class="hint">Full page</span></figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="screenshots/page-04-it-supply-for-businesses-full.jpg" aria-label="Open larger: IT supply for businesses"><img src="screenshots/page-04-it-supply-for-businesses.jpg" alt="IT supply for businesses" width="2000" height="1250" loading="lazy"></button><figcaption>IT supply for businesses <span class="hint">Full page</span></figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="screenshots/page-05-all-services-full.jpg" aria-label="Open larger: All services"><img src="screenshots/page-05-all-services.jpg" alt="All services" width="2000" height="1250" loading="lazy"></button><figcaption>All services <span class="hint">Full page</span></figcaption></figure></div></section>
+<section class="group" id="shop"><div class="group-head"><h2>Shop and checkout</h2><p>27 products from NME's Jiji catalogue with real prices. Card and Mobile Money checkout through Paystack.</p></div><div class="grid"><figure class="shot"><button type="button" class="zoom" data-src="screenshots/page-06-shop-full.jpg" aria-label="Open larger: Shop"><img src="screenshots/page-06-shop.jpg" alt="Shop" width="2000" height="1250" loading="lazy"></button><figcaption>Shop <span class="hint">Full page</span></figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="screenshots/page-07-product-full.jpg" aria-label="Open larger: Product page with official specifications"><img src="screenshots/page-07-product.jpg" alt="Product page with official specifications" width="2000" height="1250" loading="lazy"></button><figcaption>Product page with official specifications <span class="hint">Full page</span></figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="screenshots/page-12-cart-and-payment.jpg" aria-label="Open larger: Cart with live total and payment choice"><img src="screenshots/page-12-cart-and-payment.jpg" alt="Cart with live total and payment choice" width="2000" height="1250" loading="lazy"></button><figcaption>Cart with live total and payment choice</figcaption></figure></div></section>
+<section class="group" id="content"><div class="group-head"><h2>Guides and company pages</h2><p>Setup guides answer common questions before customers call.</p></div><div class="grid"><figure class="shot"><button type="button" class="zoom" data-src="screenshots/page-08-installation-guides-full.jpg" aria-label="Open larger: Installation guides"><img src="screenshots/page-08-installation-guides.jpg" alt="Installation guides" width="2000" height="1250" loading="lazy"></button><figcaption>Installation guides <span class="hint">Full page</span></figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="screenshots/page-09-starlink-setup-guide-full.jpg" aria-label="Open larger: Starlink setup guide"><img src="screenshots/page-09-starlink-setup-guide.jpg" alt="Starlink setup guide" width="2000" height="1250" loading="lazy"></button><figcaption>Starlink setup guide <span class="hint">Full page</span></figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="screenshots/page-10-about-full.jpg" aria-label="Open larger: About"><img src="screenshots/page-10-about.jpg" alt="About" width="2000" height="1250" loading="lazy"></button><figcaption>About <span class="hint">Full page</span></figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="screenshots/page-11-contact-full.jpg" aria-label="Open larger: Contact"><img src="screenshots/page-11-contact.jpg" alt="Contact" width="2000" height="1250" loading="lazy"></button><figcaption>Contact <span class="hint">Full page</span></figcaption></figure></div></section>
+<section class="group" id="mobile"><div class="group-head"><h2>On a phone</h2><p>Every page is built for phones first. These are taken at 390 pixels wide.</p></div><div class="grid grid-phone"><figure class="shot phone"><button type="button" class="zoom" data-src="screenshots/mobile-01-home.jpg" aria-label="Open larger: Home"><img src="screenshots/mobile-01-home.jpg" alt="Home" width="780" height="1688" loading="lazy"></button><figcaption>Home</figcaption></figure><figure class="shot phone"><button type="button" class="zoom" data-src="screenshots/mobile-02-starlink.jpg" aria-label="Open larger: Starlink"><img src="screenshots/mobile-02-starlink.jpg" alt="Starlink" width="780" height="1688" loading="lazy"></button><figcaption>Starlink</figcaption></figure><figure class="shot phone"><button type="button" class="zoom" data-src="screenshots/mobile-03-shop.jpg" aria-label="Open larger: Shop"><img src="screenshots/mobile-03-shop.jpg" alt="Shop" width="780" height="1688" loading="lazy"></button><figcaption>Shop</figcaption></figure><figure class="shot phone"><button type="button" class="zoom" data-src="screenshots/mobile-04-product.jpg" aria-label="Open larger: Product"><img src="screenshots/mobile-04-product.jpg" alt="Product" width="780" height="1688" loading="lazy"></button><figcaption>Product</figcaption></figure></div></section>
+<section class="tech">
+  <h2>How it is built</h2>
+  <dl class="stack">
+    <div><dt>Front end</dt><dd>HTML, CSS and vanilla JavaScript, generated with Python</dd></div>
+    <div><dt>Hosting</dt><dd>Cloudflare Workers with static assets</dd></div>
+    <div><dt>Payments</dt><dd>Paystack checkout, verification and signed webhooks</dd></div>
+    <div><dt>Testing</dt><dd>Playwright at laptop, desktop and phone sizes</dd></div>
+    <div><dt>Motion</dt><dd>Transform and opacity only, reduced-motion aware</dd></div>
+    <div><dt>Image tool</dt><dd>Python with Pillow, rembg and Real-ESRGAN</dd></div>
+  </dl>
+</section>
+<footer class="end"><span>Design and development by FKBrew</span><span>Starlink is a trademark of Space Exploration Technologies Corp. NME Technologies is an independent seller and installer.</span></footer>
+</div>
+<div class="box" id="box" hidden role="dialog" aria-modal="true" aria-label="Screenshot"><div class="box-bar"><button type="button" id="box-close">Close</button></div><div class="box-scroll"><img id="box-img" alt=""></div></div>
+<script>
+(function(){
+  var box=document.getElementById('box'),img=document.getElementById('box-img'),close=document.getElementById('box-close'),last=null;
+  function open(src,alt,btn){last=btn;img.src=src;img.alt=alt;box.hidden=false;document.body.style.overflow='hidden';close.focus();box.querySelector('.box-scroll').scrollTop=0;}
+  function shut(){box.hidden=true;img.removeAttribute('src');document.body.style.overflow='';if(last)last.focus();}
+  document.querySelectorAll('.zoom').forEach(function(b){b.addEventListener('click',function(){open(b.getAttribute('data-src'),b.querySelector('img').alt,b);});});
+  close.addEventListener('click',shut);
+  box.addEventListener('click',function(e){if(e.target===box||e.target.classList.contains('box-scroll'))shut();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden)shut();});
+})();
+</script>
+</body>
+</html>
